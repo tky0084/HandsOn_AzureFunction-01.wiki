@@ -56,11 +56,14 @@
 
 ### ローカル環境でアプリケーションの作成
 1. ローカル環境にて、VsCodeでコマンドプロンプトを開き、プロジェクトのルート フォルダーを作成し移動する<br>
+
 ```mkdir testfunction
 ```
 
+
 ```cd testFunction
 ```
+
 
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/0de9ff48-6de9-4e1f-bd13-7389eff409c2" />
 

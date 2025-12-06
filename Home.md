@@ -100,28 +100,8 @@
 `func new --template "HTTP trigger" --name negotiate`
 　　
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
-`const { app, input } = require('@azure/functions');`
-　　
-`const inputSignalR = input.generic({`
-    `type: 'signalRConnectionInfo',`
-    `name: 'connectionInfo',`
-    `hubName: 'default',`
-    `connectionStringSetting: 'AzureSignalRConnectionString',`
-`});`
 
-`app.post('negotiate', {`
-    `authLevel: 'anonymous',`
-    `handler: (request, context) => {`
-        `return { body: JSON.stringify(context.extraInputs.get(inputSignalR)) }`
-    `},`
-    `route: 'negotiate',`
-    `extraInputs: [inputSignalR],`
-`});`
-　　　
-"1. コマンドプロンプトにて以下のコマンドを実行する
-func new --name sendMessage --template ""Http trigger""
-
-2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
+```
 const { app, input } = require('@azure/functions');
 
 const inputSignalR = input.generic({
@@ -139,6 +119,31 @@ app.post('negotiate', {
     route: 'negotiate',
     extraInputs: [inputSignalR],
 });
+
+　
+"1. コマンドプロンプトにて以下のコマンドを実行する
+func new --name sendMessage --template ""Http trigger""
+
+2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
+```const { app, input } = require('@azure/functions');
+
+const inputSignalR = input.generic({
+    type: 'signalRConnectionInfo',
+    name: 'connectionInfo',
+    hubName: 'default',
+    connectionStringSetting: 'AzureSignalRConnectionString',
+});
+
+app.post('negotiate', {
+    authLevel: 'anonymous',
+    handler: (request, context) => {
+        return { body: JSON.stringify(context.extraInputs.get(inputSignalR)) }
+    },
+    route: 'negotiate',
+    extraInputs: [inputSignalR],
+});
+```
+　　　
 "1. ルートディレクトリ配下にindx.htmlファイルを作成し下記の内容で作成する
 https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c88466b6048ebf65/samples/ServerlessChatWithAuth/content/index.html
 

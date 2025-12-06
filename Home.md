@@ -119,8 +119,9 @@ app.post('negotiate', {
     route: 'negotiate',
     extraInputs: [inputSignalR],
 });
+```
 
-　
+
 "1. コマンドプロンプトにて以下のコマンドを実行する
 func new --name sendMessage --template ""Http trigger""
 

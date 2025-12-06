@@ -122,11 +122,12 @@
 
 
 1. コマンドプロンプトにて以下のコマンドを実行する
+
+
 ```func new --template "HTTP trigger" --name negotiate
 ```
 
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
-
 ```const { app } = require('@azure/functions');
 const { readFile } = require('fs/promises');
 
@@ -154,12 +155,11 @@ app.http('index', {
 
 
 1. コマンドプロンプトにて以下のコマンドを実行する
-
 ```func new --name sendMessage --template "Http trigger"
 ```
 
-2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
 
+2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
 ```const { app, input } = require('@azure/functions');
 
 const inputSignalR = input.generic({
@@ -185,12 +185,10 @@ https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c884
 
 
 2. コマンドプロンプトにて以下のコマンドを実行する
-
 ```func new --name index --template "Http trigger"
 ```
 
 3. VsCodeにて、src/functions/index.js を開き、コンテンツを次のように更新する。
-
 ```const { app } = require('@azure/functions');
 const { rea+K29:K30dFile } = require('fs/promises');
 
@@ -216,11 +214,12 @@ app.http('index', {
 });"
 ```
 
+
 ### ローカル環境でサンプルアプリを動かす
 1.コマンドプロンプトで下記を実行
-
 ```func start
 ```
+
 
 2.Web ブラウザーで http://localhost:7071/api/index を開く。
 <img width="927" height="514" alt="image" src="https://github.com/user-attachments/assets/07ddb7df-b0c1-4a85-a991-7408c5977b12" />
@@ -235,7 +234,6 @@ app.http('index', {
 
 
 2. ファイルの3 -8行の内容を下記のように編集する
-
 ```const inputSignalR = input.generic({
     type: 'signalRConnectionInfo',
     name: 'connectionInfo',
@@ -244,6 +242,7 @@ app.http('index', {
     userId: '{headers.x-ms-client-principal-name}'
 });
 ```
+
 
 
 3. コマンドプロンプトで、以下のコマンドを使用して関数アプリを Azure にデプロイする。
@@ -261,6 +260,7 @@ app.http('index', {
 
 
 3.[ID プロバイダーの追加] を選択する
+
 
 
 4.ID プロバイダー の一覧で、Microsoft を選択する。

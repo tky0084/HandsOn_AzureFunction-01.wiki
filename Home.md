@@ -78,23 +78,50 @@
 5. [設定] セクションで、[キー] 設定を見つけます。
 6.  接続文字列の右側にある [コピー] ボタンを選択して控える 
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/291850d7-e44d-4ac9-aff0-6c5ab9961cad" />
+   
 
-  
+
 1.標準PCにて、VisualStudioCodeを立ち上げ、File →　open folderを押下し、「C:\Users\ohashit\testfunction」のフォルダを開く
+<img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/f27ae0fe-4647-4e4c-8de7-095d12b02c23" />
+   
 
 2. local.settings.jsonを開き、下記の内容にすべて変更する
-{
-  ""IsEncrypted"": false,
-  ""Values"": {
-    ""FUNCTIONS_WORKER_RUNTIME"": ""node"",
-    ""AzureWebJobsStorage"": ""<ストレージアカウントの接続文字列>"",
-    ""AzureSignalRConnectionString"": ""<SignalRの接続文字列>""
-  }
-}"
-"1. コマンドプロンプトにて以下のコマンドを実行する
-func new --template ""HTTP trigger"" --name negotiate
-
+`{`
+  `"IsEncrypted": false,`
+  `"Values": {`
+    `"FUNCTIONS_WORKER_RUNTIME": "node",`
+    `"AzureWebJobsStorage": "<ストレージアカウントの接続文字列>",`
+    `"AzureSignalRConnectionString": "<SignalRの接続文字列>"`
+  `}`
+`}`
+  
+  
+1. コマンドプロンプトにて以下のコマンドを実行する
+`func new --template "HTTP trigger" --name negotiate`
+　　
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
+`const { app, input } = require('@azure/functions');`
+　　
+`const inputSignalR = input.generic({`
+    `type: 'signalRConnectionInfo',`
+    `name: 'connectionInfo',`
+    `hubName: 'default',`
+    `connectionStringSetting: 'AzureSignalRConnectionString',`
+`});`
+
+`app.post('negotiate', {`
+    `authLevel: 'anonymous',`
+    `handler: (request, context) => {`
+        `return { body: JSON.stringify(context.extraInputs.get(inputSignalR)) }`
+    `},`
+    `route: 'negotiate',`
+    `extraInputs: [inputSignalR],`
+`});`
+　　　
+"1. コマンドプロンプトにて以下のコマンドを実行する
+func new --name sendMessage --template ""Http trigger""
+
+2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
 const { app, input } = require('@azure/functions');
 
 const inputSignalR = input.generic({
@@ -111,41 +138,7 @@ app.post('negotiate', {
     },
     route: 'negotiate',
     extraInputs: [inputSignalR],
-});"
-"1. コマンドプロンプトにて以下のコマンドを実行する
-func new --name sendMessage --template ""Http trigger""
-
-2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
-const { app, output } = require('@azure/functions');
-
-const signalR = output.generic({
-    type: 'signalR',
-    name: 'signalR',
-    hubName: 'default',
-    connectionStringSetting: 'AzureSignalRConnectionString',
 });
-
-app.http('messages', {
-    methods: ['POST'],
-    authLevel: 'anonymous',
-    extraOutputs: [signalR],
-    handler: async (request, context) => {
-        const message = await request.json();
-        message.sender = request.headers && request.headers.get('x-ms-client-principal-name') || '';
-
-        let recipientUserId = '';
-        if (message.recipient) {
-            recipientUserId = message.recipient;
-            message.isPrivate = true;
-        }
-        context.extraOutputs.set(signalR,
-            {
-                'userId': recipientUserId,
-                'target': 'newMessage',
-                'arguments': [message]
-            });
-    }
-});"
 "1. ルートディレクトリ配下にindx.htmlファイルを作成し下記の内容で作成する
 https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c88466b6048ebf65/samples/ServerlessChatWithAuth/content/index.html
 

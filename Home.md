@@ -79,7 +79,7 @@ func init --worker-runtime node --language javascript --name my-app --model V4
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/ee2052d6-e8bf-4803-80dc-55ad113854a9" />
 
 
-### 
+### 接続文字列の確認
 1. Azure portal でストレージ アカウントに移動する。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/bb66298b-a6ea-4cf9-acd3-2d07293705d3" />
 <br><br>
@@ -105,6 +105,7 @@ func init --worker-runtime node --language javascript --name my-app --model V4
 
 ***
 
+### ローカルでサンプルアプリの構築
 1.標準PCにて、VisualStudioCodeを立ち上げ、File →　open folderを押下し、「C:\Users\ohashit\testfunction」のフォルダを開く
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/f27ae0fe-4647-4e4c-8de7-095d12b02c23" />
 <br><br>
@@ -123,7 +124,7 @@ func init --worker-runtime node --language javascript --name my-app --model V4
 ```
 
 <br><br>
-1. コマンドプロンプトにて以下のコマンドを実行する
+3. コマンドプロンプトにて以下のコマンドを実行する
 
 ```
 func new --template "HTTP trigger" --name negotiate
@@ -158,14 +159,14 @@ app.http('index', {
 ```
 
 
-1. コマンドプロンプトにて以下のコマンドを実行する
+4. コマンドプロンプトにて以下のコマンドを実行する
 
 ```
 func new --name sendMessage --template "Http trigger"
 ```
 
 
-2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
+5. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
 
 ```
 const { app, input } = require('@azure/functions');
@@ -188,18 +189,18 @@ app.post('negotiate', {
 ```
 
 <br><br>
-1. ルートディレクトリ配下にindex.htmlファイルを作成し下記の内容で作成する
+6. ルートディレクトリ配下にindex.htmlファイルを作成し下記の内容で作成する
 https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c88466b6048ebf65/samples/ServerlessChatWithAuth/content/index.html
 <br><br>
 
-2. コマンドプロンプトにて以下のコマンドを実行する
+7. コマンドプロンプトにて以下のコマンドを実行する
 
 ```
 func new --name index --template "Http trigger"
 ```
 
 <br><br>
-3. VsCodeにて、src/functions/index.js を開き、コンテンツを次のように更新する。
+8. VsCodeにて、src/functions/index.js を開き、コンテンツを次のように更新する。
 
 ```
 const { app } = require('@azure/functions');
@@ -234,15 +235,17 @@ app.http('index', {
 ```
 func start
 ```
+
 <br>
 2.Web ブラウザーで http://localhost:7071/api/index を開く。
 <img width="927" height="514" alt="image" src="https://github.com/user-attachments/assets/07ddb7df-b0c1-4a85-a991-7408c5977b12" />
-
+<br><br>
 
 3. 実行できたら、コマンドプロンプトはCtrl + Cで止める"
-
+<br>
 
 ***
+
 ### AzureFunctionでデプロイ
 1. VsCodeでsrc/functions/negotiate.js ファイルを開く
 
@@ -265,14 +268,15 @@ func start
 
 ***
 
+### Azureのユーザーがログインするように、認証機能を実装
 1. Azure portal で、関数アプリ「func-defender-test-function-01」のリソース ページに移動する
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/2b2bf21c-c958-43e4-ae95-3b0d19a648d6" />
-
+<br><br>
 
 
 2.[設定]>[認証] の順に選択する
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/3ac8c35c-c02d-4b11-bc0b-8260e371e2bb" />
-
+<br><br>
 
 
 3.[ID プロバイダーの追加] を選択する<br><br>

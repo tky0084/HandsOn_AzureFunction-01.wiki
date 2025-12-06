@@ -25,17 +25,20 @@
 入力内容を確認し、問題がなければ [作成] をクリックする。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/0d954815-84a2-473d-8d28-0229a8d79416" />
 <br>  
+<br>
+
 ***
+
 ### 関数アプリの作成
 1. Azure Portal で検索バーで「関数アプリ」と入力して検索し、表示されたサービスを選択する。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/6d7f0117-5374-4957-8002-83da741a6b92" />
-<br>
-2. 関数アプリ の概要ページで [作成] をクリックする。
+<br><br>
+2. 関数アプリ の概要ページで [作成] をクリックする。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/fb7f1152-259a-43c2-a951-f6c38bc1775b" />
-<br>
-3. ホスティングオプションは「従量課金」を選択
+<br><br>
+3. ホスティングオプションは「従量課金」を選択<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/8bff8492-6213-49a1-9bd0-5cff003e0122" />
-<br>
+<br><br>
 4. 以下の情報を入力：<br>
 サブスクリプション：subscription-spoke-a<br>
 リソース グループ:rg-defender-test-function-01<br>
@@ -43,15 +46,16 @@
 オペレーティングシステム：Linux<br>
 ランタイム スタック:Node.js<br>
 リージョン:Canada Central<br>
-<br>
-6. 入力内容を確認し、問題がなければ [作成] をクリックする。<br>
+<br><br>
+5. 入力内容を確認し、問題がなければ [作成] をクリックする。<br>
 ※　デフォルトでは、関数アプリと同じリソース グループに新しい Azure Storage アカウントが自動的に作成されます。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/2fa736ef-1b47-48fe-968f-14ad8e330bb0" />
-<br>
-***
-### ローカル環境でアプリケーションの作成
-1. ローカル環境にて、VsCodeでコマンドプロンプトを開き、プロジェクトのルート フォルダーを作成し移動する
+<br><br>
 
+***
+
+### ローカル環境でアプリケーションの作成
+1. ローカル環境にて、VsCodeでコマンドプロンプトを開き、プロジェクトのルート フォルダーを作成し移動する<br>
 ```mkdir testfunction
 ```
 

@@ -1,3 +1,7 @@
+## 事前準備
+### ローカル環境にAzure Functions Core Tools のインストール
+
+
 ### SignalRの作成
 1. Azure Portal にログインする。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/936c50c7-6536-49fa-a7ae-147d064a808f" />
@@ -47,11 +51,14 @@
 ***
 ### ローカル環境でアプリケーションの作成
 1. ローカル環境にて、VsCodeでコマンドプロンプトを開き、プロジェクトのルート フォルダーを作成し移動する
-mkdir testfunction
-cd testFunction
-
+  
+`mkdir testfunction`
+  
+`cd testFunction`
+<img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/0de9ff48-6de9-4e1f-bd13-7389eff409c2" />
+  
 2. 下記コマンドで新しい JavaScript Functions プロジェクトを作成する
-func init --worker-runtime node --language javascript --name my-app --model V4"
+func init --worker-runtime node --language javascript --name my-app --model V4
 "1. Azure portal でストレージ アカウントに移動する。
 2. [セキュリティ + ネットワーク] セクションで、[アクセス キー] 設定を見つけます。 
 3.接続文字列の右側にある [コピー] ボタンを選択して、次の手順の<ストレージアカウントの接続文字列>に挿入する

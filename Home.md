@@ -58,14 +58,29 @@
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/0de9ff48-6de9-4e1f-bd13-7389eff409c2" />
   
 2. 下記コマンドで新しい JavaScript Functions プロジェクトを作成する
-func init --worker-runtime node --language javascript --name my-app --model V4
-"1. Azure portal でストレージ アカウントに移動する。
-2. [セキュリティ + ネットワーク] セクションで、[アクセス キー] 設定を見つけます。 
-3.接続文字列の右側にある [コピー] ボタンを選択して、次の手順の<ストレージアカウントの接続文字列>に挿入する
+`func init --worker-runtime node --language javascript --name my-app --model V4`
+  
+<img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/ee2052d6-e8bf-4803-80dc-55ad113854a9" />
+  
+### 
+1. Azure portal でストレージ アカウントに移動する。
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/bb66298b-a6ea-4cf9-acd3-2d07293705d3" />
+   
+2. [セキュリティ と ネットワーク] セクションで、[アクセス キー] 設定を見つけます。 
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/c3f6c8cd-514c-47f8-af28-52640970c102" />
+  
+3.接続文字列の右側にある [コピー] ボタンを選択して控える  
+ 
 4. Azure portalで「sigir-defender-test-function-01」を開く
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/08b9cdb3-10ef-4890-afa2-7720bd9bb32b" />
+
+  
 5. [設定] セクションで、[キー] 設定を見つけます。
-6.  接続文字列の右側にある [コピー] ボタンを選択して、次の手順の<SignalRの接続文字列>に挿入する"
-"1.標準PCにて、VisualStudioCodeを立ち上げ、File →　open folderを押下し、「C:\Users\ohashit\testfunction」のフォルダを開く
+6.  接続文字列の右側にある [コピー] ボタンを選択して控える 
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/291850d7-e44d-4ac9-aff0-6c5ab9961cad" />
+
+  
+1.標準PCにて、VisualStudioCodeを立ち上げ、File →　open folderを押下し、「C:\Users\ohashit\testfunction」のフォルダを開く
 
 2. local.settings.jsonを開き、下記の内容にすべて変更する
 {

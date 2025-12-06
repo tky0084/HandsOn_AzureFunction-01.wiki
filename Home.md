@@ -5,14 +5,14 @@
 ### SignalRの作成
 1. Azure Portal にログインする。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/936c50c7-6536-49fa-a7ae-147d064a808f" />
-<br>
-2. 検索バーで「SignalR」と入力して検索し、表示されたサービスを選択する。
+<br><br>
+2. 検索バーで「SignalR」と入力して検索し、表示されたサービスを選択する。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/48238af5-0511-4a3c-b79e-e4c89160464a" />
-<br>
+<br><br>
 3. SignalR Service の概要ページで [作成] をクリックする。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/0486951e-a00a-4341-bb8a-b96bd5b2c237" />
-<br>
-4. 以下の情報を入力してください：
+<br><br>
+4. 以下の情報を入力してください：<br>
 サブスクリプション：subscription-spoke-a<br>
 リソース グループ:rg-defender-test-function-01(新規作成)<br>
 リソース名：sigir-defender-test-function-01<br>
@@ -80,23 +80,23 @@ func init --worker-runtime node --language javascript --name my-app --model V4
 
 
 ### 
-1. Azure portal でストレージ アカウントに移動する。
+1. Azure portal でストレージ アカウントに移動する。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/bb66298b-a6ea-4cf9-acd3-2d07293705d3" />
-
+<br><br>
    
-2. [セキュリティ と ネットワーク] セクションで、[アクセス キー] 設定を見つけます。 
+2. [セキュリティ と ネットワーク] セクションで、[アクセス キー] 設定を見つけます。 <br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/c3f6c8cd-514c-47f8-af28-52640970c102" />
-
+<br><br>
   
 3.接続文字列の右側にある [コピー] ボタンを選択して控える  
-
+<br><br>
  
 4. Azure portalで「sigir-defender-test-function-01」を開く
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/08b9cdb3-10ef-4890-afa2-7720bd9bb32b" />
+<br><br>
 
-
-  
 5. [設定] セクションで、[キー] 設定を見つけます。
+<br><br>
 
 
 6.  接続文字列の右側にある [コピー] ボタンを選択して控える 
@@ -107,7 +107,7 @@ func init --worker-runtime node --language javascript --name my-app --model V4
 
 1.標準PCにて、VisualStudioCodeを立ち上げ、File →　open folderを押下し、「C:\Users\ohashit\testfunction」のフォルダを開く
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/f27ae0fe-4647-4e4c-8de7-095d12b02c23" />
-
+<br><br>
 
 2. local.settings.jsonを開き、下記の内容にすべて変更する
 
@@ -122,7 +122,7 @@ func init --worker-runtime node --language javascript --name my-app --model V4
 }
 ```
 
-
+<br><br>
 1. コマンドプロンプトにて以下のコマンドを実行する
 
 ```
@@ -187,7 +187,7 @@ app.post('negotiate', {
 });
 ```
 
-<br>
+<br><br>
 1. ルートディレクトリ配下にindex.htmlファイルを作成し下記の内容で作成する
 https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c88466b6048ebf65/samples/ServerlessChatWithAuth/content/index.html
 <br><br>
@@ -198,7 +198,7 @@ https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c884
 func new --name index --template "Http trigger"
 ```
 
-<br>
+<br><br>
 3. VsCodeにて、src/functions/index.js を開き、コンテンツを次のように更新する。
 
 ```

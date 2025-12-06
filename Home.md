@@ -5,60 +5,49 @@
 ### SignalRの作成
 1. Azure Portal にログインする。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/936c50c7-6536-49fa-a7ae-147d064a808f" />
-
-
+<br>
 2. 検索バーで「SignalR」と入力して検索し、表示されたサービスを選択する。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/48238af5-0511-4a3c-b79e-e4c89160464a" />
-
-  
+<br>
 3. SignalR Service の概要ページで [作成] をクリックする。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/0486951e-a00a-4341-bb8a-b96bd5b2c237" />
-
-  
+<br>
 4. 以下の情報を入力してください：
-サブスクリプション：subscription-spoke-a
-リソース グループ:rg-defender-test-function-01(新規作成)
-リソース名：sigir-defender-test-function-01
-リージョン：Canada Central
-価格レベル：Free_F1
-サービス モード：Serverless
+サブスクリプション：subscription-spoke-a<br>
+リソース グループ:rg-defender-test-function-01(新規作成)<br>
+リソース名：sigir-defender-test-function-01<br>
+リージョン：Canada Central<br>
+価格レベル：Free_F1<br>
+サービス モード：Serverless<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/e7fa3d41-f849-4e57-8556-c3fc33eec534" />
-
-  
-5. [確認および作成] を選択
-入力内容を確認し、問題がなければ [作成] をクリックする。"
+<br><br>
+5. [確認および作成] を選択<br>
+入力内容を確認し、問題がなければ [作成] をクリックする。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/0d954815-84a2-473d-8d28-0229a8d79416" />
-
-  
+<br>  
 ***
 ### 関数アプリの作成
-1. Azure Portal で検索バーで「関数アプリ」と入力して検索し、表示されたサービスを選択する。
+1. Azure Portal で検索バーで「関数アプリ」と入力して検索し、表示されたサービスを選択する。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/6d7f0117-5374-4957-8002-83da741a6b92" />
-
-
+<br>
 2. 関数アプリ の概要ページで [作成] をクリックする。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/fb7f1152-259a-43c2-a951-f6c38bc1775b" />
-
-
+<br>
 3. ホスティングオプションは「従量課金」を選択
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/8bff8492-6213-49a1-9bd0-5cff003e0122" />
-
-
-
-4. 以下の情報を入力：
-サブスクリプション：subscription-spoke-a
-リソース グループ:rg-defender-test-function-01
-関数アプリ名:func-defender-test-function-01
-オペレーティングシステム：Linux
-ランタイム スタック:Node.js
-リージョン:Canada Central
-
-
-6. 入力内容を確認し、問題がなければ [作成] をクリックする。
-※　デフォルトでは、関数アプリと同じリソース グループに新しい Azure Storage アカウントが自動的に作成されます。
+<br>
+4. 以下の情報を入力：<br>
+サブスクリプション：subscription-spoke-a<br>
+リソース グループ:rg-defender-test-function-01<br>
+関数アプリ名:func-defender-test-function-01<br>
+オペレーティングシステム：Linux<br>
+ランタイム スタック:Node.js<br>
+リージョン:Canada Central<br>
+<br>
+6. 入力内容を確認し、問題がなければ [作成] をクリックする。<br>
+※　デフォルトでは、関数アプリと同じリソース グループに新しい Azure Storage アカウントが自動的に作成されます。<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/2fa736ef-1b47-48fe-968f-14ad8e330bb0" />
-
-
+<br>
 ***
 ### ローカル環境でアプリケーションの作成
 1. ローカル環境にて、VsCodeでコマンドプロンプトを開き、プロジェクトのルート フォルダーを作成し移動する

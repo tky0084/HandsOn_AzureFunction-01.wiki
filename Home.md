@@ -125,27 +125,34 @@
 　　
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
 
-```const { app, input } = require('@azure/functions');
+```const { app } = require('@azure/functions');
+const { readFile } = require('fs/promises');
 
-const inputSignalR = input.generic({
-    type: 'signalRConnectionInfo',
-    name: 'connectionInfo',
-    hubName: 'default',
-    connectionStringSetting: 'AzureSignalRConnectionString',
-});
-
-app.post('negotiate', {
+app.http('index', {
+    methods: ['GET'],
     authLevel: 'anonymous',
-    handler: (request, context) => {
-        return { body: JSON.stringify(context.extraInputs.get(inputSignalR)) }
-    },
-    route: 'negotiate',
-    extraInputs: [inputSignalR],
+    handler: async (context) => {
+        const content = await readFile('index.html', 'utf8', (err, data) => {
+            if (err) {
+                context.err(err)
+                return
+            }
+        });
+
+        return {
+            status: 200,
+            headers: {
+                'Content-Type': 'text/html'
+            },
+            body: content,
+        };
+    }
 });```
 
 
-"1. コマンドプロンプトにて以下のコマンドを実行する
-func new --name sendMessage --template ""Http trigger""
+1. コマンドプロンプトにて以下のコマンドを実行する
+
+```func new --name sendMessage --template "Http trigger"```
 
 2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
 ```const { app, input } = require('@azure/functions');
@@ -164,17 +171,19 @@ app.post('negotiate', {
     },
     route: 'negotiate',
     extraInputs: [inputSignalR],
-});
-```
+});```
+
 　　　
-"1. ルートディレクトリ配下にindx.htmlファイルを作成し下記の内容で作成する
+1. ルートディレクトリ配下にindx.htmlファイルを作成し下記の内容で作成する
 https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c88466b6048ebf65/samples/ServerlessChatWithAuth/content/index.html
 
+
 2. コマンドプロンプトにて以下のコマンドを実行する
-func new --name index --template ""Http trigger""
+func new --name index --template "Http trigger"
 
 3. VsCodeにて、src/functions/index.js を開き、コンテンツを次のように更新する。
-const { app } = require('@azure/functions');
+
+```const { app } = require('@azure/functions');
 const { rea+K29:K30dFile } = require('fs/promises');
 
 app.http('index', {
@@ -196,35 +205,56 @@ app.http('index', {
             body: content,
         };
     }
-});"
+});"```
+
+
 "1.コマンドプロンプトで下記を実行
 func start
 
 2.Web ブラウザーで http://localhost:7071/api/index を開く。
 
 3. 実行できたら、コマンドプロンプトはCtrl + Cで止める"
-"1. VsCodeでsrc/functions/negotiate.js ファイルを開く
+
+
+### AzureFunctionでデプロイ
+1. VsCodeでsrc/functions/negotiate.js ファイルを開く
+
+
 2. ファイルの3 -8行の内容を下記のように編集する
-const inputSignalR = input.generic({
+
+```const inputSignalR = input.generic({
     type: 'signalRConnectionInfo',
     name: 'connectionInfo',
     hubName: 'default',
     connectionStringSetting: 'AzureSignalRConnectionString',
     userId: '{headers.x-ms-client-principal-name}'
-});"
-"1. PowerShellを開く。
+});```
+
+
+1. PowerShellを開く。
+
+
 2.「az login --tenant 」を実行し、PersolAzureのテナントにて、adminアカウントでログインを行う。
-3.「az account set --subscription ""subscription_tenantmovetest_ohashi""」を実行する。
+
+
+3.「az account set --subscription "subscription-spoke-a"」を実行する。
+
+
 4.「az account show」を実行して、以下のパラメーターになっていることを確認する。
-　name：subscription_tenantmovetest_ohashi
-　tenantDisplayName：PERSOL HOLDINGS CO., LTD.
+　name：subscription-spoke-a
+　tenantDisplayName：{自分のAzureテナント}.
+
 
 2. ルートディレクトリに移動する
-cd testFunction
+
+```cd testFunction```
 
 3. 以下のコマンドを使用して関数アプリを Azure にデプロイする。
-func azure functionapp publish func-defender-test-function-01 --publish-local-settings"
-"1. Azure portal で、関数アプリ「func-defender-test-function-01」のリソース ページに移動する
+
+```func azure functionapp publish func-defender-test-function-01 --publish-local-settings```
+
+
+1. Azure portal で、関数アプリ「func-defender-test-function-01」のリソース ページに移動する
 
 2.[設定]>[認証] の順に選択する
 
@@ -232,6 +262,8 @@ func azure functionapp publish func-defender-test-function-01 --publish-local-se
 
 4. クライアント シークレットの有効期限は「推奨: 180 日」を設定
 
-5.ID プロバイダー の一覧で、Microsoft を選択する。 その後、追加を選択する"
-"下記URLにアクセスして、アプリが動作することを確認する
-https://func-defender-test-function-01.azurewebsites.net/api/index"
+5.ID プロバイダー の一覧で、Microsoft を選択する。 その後、追加を選択する
+
+
+6. 下記URLにアクセスして、アプリが動作することを確認する
+https://func-defender-test-function-01.azurewebsites.net/api/index

@@ -63,21 +63,22 @@
 ### ローカル環境でアプリケーションの作成
 1. ローカル環境にて、VsCodeでコマンドプロンプトを開き、プロジェクトのルート フォルダーを作成し移動する
 
+```mkdir testfunction
+```
 
-`mkdir testfunction`
+```cd testFunction
+```
 
-  
-`cd testFunction`
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/0de9ff48-6de9-4e1f-bd13-7389eff409c2" />
 
-  
-2. 下記コマンドで新しい JavaScript Functions プロジェクトを作成する
-`func init --worker-runtime node --language javascript --name my-app --model V4`
 
-  
+2. 下記コマンドで新しい JavaScript Functions プロジェクトを作成する
+```func init --worker-runtime node --language javascript --name my-app --model V4
+```
+
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/ee2052d6-e8bf-4803-80dc-55ad113854a9" />
 
-  
+
 ### 
 1. Azure portal でストレージ アカウントに移動する。
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/bb66298b-a6ea-4cf9-acd3-2d07293705d3" />
@@ -117,14 +118,12 @@
     "AzureSignalRConnectionString": "<SignalRの接続文字列>"
   }
 }
-
+```
 
 
 1. コマンドプロンプトにて以下のコマンドを実行する
-
-
 ```func new --template "HTTP trigger" --name negotiate
-
+```
 
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
 
@@ -150,12 +149,14 @@ app.http('index', {
             body: content,
         };
     }
-});```
+});
+```
 
 
 1. コマンドプロンプトにて以下のコマンドを実行する
 
-```func new --name sendMessage --template "Http trigger"```
+```func new --name sendMessage --template "Http trigger"
+```
 
 2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
 
@@ -175,15 +176,18 @@ app.post('negotiate', {
     },
     route: 'negotiate',
     extraInputs: [inputSignalR],
-});```
+});
+```
 
 　　　
-1. ルートディレクトリ配下にindx.htmlファイルを作成し下記の内容で作成する
+1. ルートディレクトリ配下にindex.htmlファイルを作成し下記の内容で作成する
 https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c88466b6048ebf65/samples/ServerlessChatWithAuth/content/index.html
 
 
 2. コマンドプロンプトにて以下のコマンドを実行する
-func new --name index --template "Http trigger"
+
+```func new --name index --template "Http trigger"
+```
 
 3. VsCodeにて、src/functions/index.js を開き、コンテンツを次のように更新する。
 
@@ -209,17 +213,23 @@ app.http('index', {
             body: content,
         };
     }
-});"```
+});"
+```
 
+### ローカル環境でサンプルアプリを動かす
+1.コマンドプロンプトで下記を実行
 
-"1.コマンドプロンプトで下記を実行
-func start
+```func start
+```
 
 2.Web ブラウザーで http://localhost:7071/api/index を開く。
+<img width="927" height="514" alt="image" src="https://github.com/user-attachments/assets/07ddb7df-b0c1-4a85-a991-7408c5977b12" />
+
 
 3. 実行できたら、コマンドプロンプトはCtrl + Cで止める"
 
 
+***
 ### AzureFunctionでデプロイ
 1. VsCodeでsrc/functions/negotiate.js ファイルを開く
 
@@ -232,42 +242,34 @@ func start
     hubName: 'default',
     connectionStringSetting: 'AzureSignalRConnectionString',
     userId: '{headers.x-ms-client-principal-name}'
-});```
+});
+```
 
 
-1. PowerShellを開く。
-
-
-2.「az login --tenant 」を実行し、PersolAzureのテナントにて、adminアカウントでログインを行う。
-
-
-3.「az account set --subscription "subscription-spoke-a"」を実行する。
-
-
-4.「az account show」を実行して、以下のパラメーターになっていることを確認する。
-　name：subscription-spoke-a
-　tenantDisplayName：{自分のAzureテナント}.
-
-
-2. ルートディレクトリに移動する
-
-```cd testFunction```
-
-3. 以下のコマンドを使用して関数アプリを Azure にデプロイする。
-
+3. コマンドプロンプトで、以下のコマンドを使用して関数アプリを Azure にデプロイする。
 ```func azure functionapp publish func-defender-test-function-01 --publish-local-settings```
 
-
+***
 1. Azure portal で、関数アプリ「func-defender-test-function-01」のリソース ページに移動する
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/2b2bf21c-c958-43e4-ae95-3b0d19a648d6" />
+
+
 
 2.[設定]>[認証] の順に選択する
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/3ac8c35c-c02d-4b11-bc0b-8260e371e2bb" />
+
+
 
 3.[ID プロバイダーの追加] を選択する
 
-4. クライアント シークレットの有効期限は「推奨: 180 日」を設定
 
-5.ID プロバイダー の一覧で、Microsoft を選択する。 その後、追加を選択する
+4.ID プロバイダー の一覧で、Microsoft を選択する。
+クライアント シークレットの有効期限は「推奨: 180 日」を設定
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/e5b8bf2a-fc65-4404-a601-df4cc1b443e7" />
+
 
 
 6. 下記URLにアクセスして、アプリが動作することを確認する
 https://func-defender-test-function-01.azurewebsites.net/api/index
+
+<img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/8f836ad7-81fa-4429-aa90-7add992a18bc" />

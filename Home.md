@@ -102,11 +102,13 @@ cd testFunction
 
 
 ***
+
 1.標準PCにて、VisualStudioCodeを立ち上げ、File →　open folderを押下し、「C:\Users\ohashit\testfunction」のフォルダを開く
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/f27ae0fe-4647-4e4c-8de7-095d12b02c23" />
 
 
 2. local.settings.jsonを開き、下記の内容にすべて変更する
+
 ```
 {
   "IsEncrypted": false,
@@ -121,12 +123,14 @@ cd testFunction
 
 1. コマンドプロンプトにて以下のコマンドを実行する
 
-
-```func new --template "HTTP trigger" --name negotiate
+```
+func new --template "HTTP trigger" --name negotiate
 ```
 
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
-```const { app } = require('@azure/functions');
+
+```
+const { app } = require('@azure/functions');
 const { readFile } = require('fs/promises');
 
 app.http('index', {
@@ -153,12 +157,16 @@ app.http('index', {
 
 
 1. コマンドプロンプトにて以下のコマンドを実行する
-```func new --name sendMessage --template "Http trigger"
+
+```
+func new --name sendMessage --template "Http trigger"
 ```
 
 
 2. VsCodeにて、src/functions/sendMessage.js を開き、コンテンツを次のように更新する。
-```const { app, input } = require('@azure/functions');
+
+```
+const { app, input } = require('@azure/functions');
 
 const inputSignalR = input.generic({
     type: 'signalRConnectionInfo',
@@ -177,17 +185,22 @@ app.post('negotiate', {
 });
 ```
 
-　　　
+<br>
 1. ルートディレクトリ配下にindex.htmlファイルを作成し下記の内容で作成する
 https://github.com/aspnet/AzureSignalR-samples/blob/da0aca70f490f3d8f4c220d0c88466b6048ebf65/samples/ServerlessChatWithAuth/content/index.html
-
+<br><br>
 
 2. コマンドプロンプトにて以下のコマンドを実行する
-```func new --name index --template "Http trigger"
+
+```
+func new --name index --template "Http trigger"
 ```
 
+<br>
 3. VsCodeにて、src/functions/index.js を開き、コンテンツを次のように更新する。
-```const { app } = require('@azure/functions');
+
+```
+const { app } = require('@azure/functions');
 const { rea+K29:K30dFile } = require('fs/promises');
 
 app.http('index', {
@@ -215,10 +228,11 @@ app.http('index', {
 
 ### ローカル環境でサンプルアプリを動かす
 1.コマンドプロンプトで下記を実行
-```func start
+
 ```
-
-
+func start
+```
+<br>
 2.Web ブラウザーで http://localhost:7071/api/index を開く。
 <img width="927" height="514" alt="image" src="https://github.com/user-attachments/assets/07ddb7df-b0c1-4a85-a991-7408c5977b12" />
 
@@ -244,9 +258,11 @@ app.http('index', {
 
 
 3. コマンドプロンプトで、以下のコマンドを使用して関数アプリを Azure にデプロイする。
+
 ```func azure functionapp publish func-defender-test-function-01 --publish-local-settings```
 
 ***
+
 1. Azure portal で、関数アプリ「func-defender-test-function-01」のリソース ページに移動する
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/2b2bf21c-c958-43e4-ae95-3b0d19a648d6" />
 
@@ -257,17 +273,14 @@ app.http('index', {
 
 
 
-3.[ID プロバイダーの追加] を選択する
-
-
-
-4.ID プロバイダー の一覧で、Microsoft を選択する。
-クライアント シークレットの有効期限は「推奨: 180 日」を設定
+3.[ID プロバイダーの追加] を選択する<br><br>
+4.ID プロバイダー の一覧で、Microsoft を選択する。<br>
+クライアント シークレットの有効期限は「推奨: 180 日」を設定<br>
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/e5b8bf2a-fc65-4404-a601-df4cc1b443e7" />
+<br><br>
 
 
-
-6. 下記URLにアクセスして、アプリが動作することを確認する
-https://func-defender-test-function-01.azurewebsites.net/api/index
+6. 下記URLにアクセスして、アプリが動作することを確認する<br>
+https://func-defender-test-function-01.azurewebsites.net/api/index<br><br>
 
 <img width="960" height="510" alt="image" src="https://github.com/user-attachments/assets/8f836ad7-81fa-4429-aa90-7add992a18bc" />

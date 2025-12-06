@@ -1,3 +1,10 @@
+## 概要
+AzureFunctionを使用して、チャットアプリを実装する
+* リアルタイム要素として、Azure SignalR Serviceを使用する
+* アプリの構築は、ローカル環境でNode.Jsを使用して作成
+* デプロイ時は、Azure Functions Core Toolsを使用して行う
+* デプロイ後、認証機能をMicrosoft Entra ID のユーザーがログインできるように設定
+<br><br>
 ## 事前準備
 * ローカル環境にAzure Functions Core Tools のインストール
 * ローカル環境にNocde.jsのインストール

@@ -251,7 +251,9 @@ func start
 
 
 2. ファイルの3 -8行の内容を下記のように編集する
-```const inputSignalR = input.generic({
+
+```
+const inputSignalR = input.generic({
     type: 'signalRConnectionInfo',
     name: 'connectionInfo',
     hubName: 'default',
@@ -259,7 +261,6 @@ func start
     userId: '{headers.x-ms-client-principal-name}'
 });
 ```
-
 
 
 3. コマンドプロンプトで、以下のコマンドを使用して関数アプリを Azure にデプロイする。

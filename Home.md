@@ -1,6 +1,6 @@
 ## 事前準備
-### ローカル環境にAzure Functions Core Tools のインストール
-
+* ローカル環境にAzure Functions Core Tools のインストール
+* ローカル環境にNocde.jsのインストール
 
 ### SignalRの作成
 1. Azure Portal にログインする。
@@ -106,11 +106,11 @@
 ***
 1.標準PCにて、VisualStudioCodeを立ち上げ、File →　open folderを押下し、「C:\Users\ohashit\testfunction」のフォルダを開く
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/f27ae0fe-4647-4e4c-8de7-095d12b02c23" />
-   
+
 
 2. local.settings.jsonを開き、下記の内容にすべて変更する
-
-```{
+```
+{
   "IsEncrypted": false,
   "Values": {`
     "FUNCTIONS_WORKER_RUNTIME": "node",

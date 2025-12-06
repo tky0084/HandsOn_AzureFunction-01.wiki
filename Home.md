@@ -109,19 +109,18 @@
 
 2. local.settings.jsonを開き、下記の内容にすべて変更する
 
-```
-{
+```{
   "IsEncrypted": false,
   "Values": {`
     "FUNCTIONS_WORKER_RUNTIME": "node",
     "AzureWebJobsStorage": "<ストレージアカウントの接続文字列>",
     "AzureSignalRConnectionString": "<SignalRの接続文字列>"
   }
-}
-```
+}```
   
 1. コマンドプロンプトにて以下のコマンドを実行する
-`func new --template "HTTP trigger" --name negotiate`
+
+```func new --template "HTTP trigger" --name negotiate```
 　　
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
 

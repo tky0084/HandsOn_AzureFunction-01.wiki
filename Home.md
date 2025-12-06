@@ -125,8 +125,7 @@
 　　
 2. VsCodeにて、src/functions/negotiate.js を開き、コンテンツを次のように更新する。
 
-```
-const { app, input } = require('@azure/functions');
+```const { app, input } = require('@azure/functions');
 
 const inputSignalR = input.generic({
     type: 'signalRConnectionInfo',
@@ -142,8 +141,7 @@ app.post('negotiate', {
     },
     route: 'negotiate',
     extraInputs: [inputSignalR],
-});
-```
+});```
 
 
 "1. コマンドプロンプトにて以下のコマンドを実行する

@@ -71,7 +71,9 @@ cd testFunction
 
 
 2. 下記コマンドで新しい JavaScript Functions プロジェクトを作成する
-```func init --worker-runtime node --language javascript --name my-app --model V4
+
+```
+func init --worker-runtime node --language javascript --name my-app --model V4
 ```
 
 <img width="960" height="1020" alt="image" src="https://github.com/user-attachments/assets/ee2052d6-e8bf-4803-80dc-55ad113854a9" />
